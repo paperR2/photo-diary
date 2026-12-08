@@ -24,10 +24,10 @@
 		</nav>
 	</div>
 	<div class="diary">
-		<h2>Nov 2026</h2>
+		<h2>Thumbnails</h2>
 		<ul class="thumbs">
-			{% for entry in site.entries %}
-			<li><a href="./{{ entry.slug }}.html" title="entry {{ entry.day }}">{% if entry.image %}<img src="..{{ entry.image }}" alt="entry {{ entry.day }}" />{% else %}<span class="thumb-empty">{{ entry.day }}</span>{% endif %}</a></li>
+			{% for entry in site.entries %}{% assign n = entry.slug | plus: 0 %}
+			<li><a href="./{{ entry.slug }}.html" title="entry {{ n }}">{% if entry.image %}<img src="..{{ entry.image }}" alt="entry {{ n }}" />{% else %}<span class="thumb-empty">{{ n }}</span>{% endif %}</a></li>
 			{%- endfor %}
 		</ul>
 	</div>	
