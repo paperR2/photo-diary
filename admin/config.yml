@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+# Online: sign in with a GitHub fine-grained token (Contents: read and write on this repo).
+#         Saving commits straight to main, and GitHub Pages rebuilds the site.
+# Locally: run `bundle exec jekyll serve`, open http://localhost:4000/admin/ in Chrome or Edge,
+#          choose "Work with Local Repository" and pick this project folder. Saving only edits files.
+backend:
+  name: github
+  repo: paperR2/photo-diary
+  branch: main
+  auth_methods: [token]
+
+# Uploaded photos go in images/ and are referenced as /images/<file> in the entry.
+media_folder: images
+public_folder: /images
+
+# Shrink phone photos in the browser before upload: max 2000px on the long side, saved as WebP.
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2000
+        height: 2000
+
+collections:
+  - name: entries
+    label: Diary entries
+    label_singular: Diary entry
+    folder: _entries
+    extension: md
+    format: frontmatter
+    create: true
+    delete: false
+    identifier_field: day
+    # The file name is the day number, e.g. 032.md, which is published as html/032.html.
+    slug: "{{fields.day}}"
+    summary: "{{day}} · {{title}}"
+    fields:
+      - name: day
+        label: Day number
+        widget: string
+        hint: Three digits, e.g. 032. This becomes the page address html/032.html and can't be changed after the first save.
+        pattern: ['^\d{3}$', 'Use three digits, e.g. 032']
+      - name: title
+        label: Title
+        widget: string
+        required: false
+      - name: image
+        label: Photo
+        widget: image
+        required: false
+      - name: body
+        label: Text
+        widget: markdown
+        required: false
+        hint: A blank line starts a new paragraph.

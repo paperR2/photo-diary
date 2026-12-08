@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entry {{ page.slug | plus: 0 }}</title>
+    <link href="../StyleSheet.css" rel="stylesheet">
+
+</head>	
+
+<body>
+	<div class="container entry">
+		<!-- This is where the site name is stored and the main menu -->
+		<header class="title-bar">
+			<h1>Luke Bultman's Photo Diary</h1>
+			<nav>
+				<ul>
+				<li><a href="../index.html">home</a></li>
+				<li><a href="">bio</a></li>
+				<li><a href="./entries.html">photo diary</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<!-- This is where the daily photo and entry is stored -->
+	
+			<div class="image" id="right">
+				<img src="{% if page.image %}..{{ page.image }}{% endif %}" alt="image" />
+			</div>
+
+			<div class="text">
+				<h3>{% if page.title == page.slug %}entry title{% else %}{{ page.title }}{% endif %}</h3>
+				{% assign body = content | strip %}{% if body == "" %}<p>body text</p>{% else %}{{ body }}{% endif %}
+			</div>
+
+		
+			<div class="buttons">
+				<ul>
+					<li><a href="{% if page.previous %}../html/{{ page.previous.slug }}.html{% else %}./entries.html{% endif %}" title="This is will you to the previous day's entry.">previous</a></li>
+					<li><a href="{% if page.next %}../html/{{ page.next.slug }}.html{% else %}./entries.html{% endif %}" title="This will take you to the next day entry from today.">next</a></li>
+				</ul>
+			</div>	
+
+	</div>
+</body>
+</html>

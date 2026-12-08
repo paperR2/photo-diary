@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html>
 <head>
@@ -22,39 +24,11 @@
 		</nav>
 	</div>
 	<div class="diary">
-		<h2>Nov 2026</h2>
+		<h2>Thumbnails</h2>
 		<ul class="thumbs">
-			<li><a href="./001.html" title="entry 1"><img src="../images/20240321.jpeg" alt="entry 1" /></a></li>
-			<li><a href="./002.html" title="entry 2"><img src="../images/20240325-2.jpeg" alt="entry 2" /></a></li>
-			<li><a href="./003.html" title="entry 3"><img src="../images/20240404.jpeg" alt="entry 3" /></a></li>
-			<li><a href="./004.html" title="entry 4"><img src="../images/6788.jpeg" alt="entry 4" /></a></li>
-			<li><a href="./005.html" title="entry 5"><img src="../images/6822.jpeg" alt="entry 5" /></a></li>
-			<li><a href="./006.html" title="entry 6"><img src="../images/6833.jpeg" alt="entry 6" /></a></li>
-			<li><a href="./007.html" title="entry 7"><img src="../images/IMG_0914.jpeg" alt="entry 7" /></a></li>
-			<li><a href="./008.html" title="entry 8"><img src="../images/IMG_1127.jpeg" alt="entry 8" /></a></li>
-			<li><a href="./009.html" title="entry 9"><img src="../images/IMG_1160.jpeg" alt="entry 9" /></a></li>
-			<li><a href="./010.html" title="entry 10"><img src="../images/IMG_1214.jpeg" alt="entry 10" /></a></li>
-			<li><a href="./011.html" title="entry 11"><img src="../images/IMG_1226.jpeg" alt="entry 11" /></a></li>
-			<li><a href="./012.html" title="entry 12"><img src="../images/IMG_6662.jpeg" alt="entry 12" /></a></li>
-			<li><a href="./013.html" title="entry 13"><img src="../images/IMG_8120.jpeg" alt="entry 13" /></a></li>
-			<li><a href="./014.html" title="entry 14"><span class="thumb-empty">14</span></a></li>
-			<li><a href="./015.html" title="entry 15"><span class="thumb-empty">15</span></a></li>
-			<li><a href="./016.html" title="entry 16"><span class="thumb-empty">16</span></a></li>
-			<li><a href="./017.html" title="entry 17"><span class="thumb-empty">17</span></a></li>
-			<li><a href="./018.html" title="entry 18"><span class="thumb-empty">18</span></a></li>
-			<li><a href="./019.html" title="entry 19"><span class="thumb-empty">19</span></a></li>
-			<li><a href="./020.html" title="entry 20"><span class="thumb-empty">20</span></a></li>
-			<li><a href="./021.html" title="entry 21"><span class="thumb-empty">21</span></a></li>
-			<li><a href="./022.html" title="entry 22"><span class="thumb-empty">22</span></a></li>
-			<li><a href="./023.html" title="entry 23"><span class="thumb-empty">23</span></a></li>
-			<li><a href="./024.html" title="entry 24"><span class="thumb-empty">24</span></a></li>
-			<li><a href="./025.html" title="entry 25"><span class="thumb-empty">25</span></a></li>
-			<li><a href="./026.html" title="entry 26"><img src="../images/IMG_1252A.jpeg" alt="entry 26" /></a></li>
-			<li><a href="./027.html" title="entry 27"><span class="thumb-empty">27</span></a></li>
-			<li><a href="./028.html" title="entry 28"><span class="thumb-empty">28</span></a></li>
-			<li><a href="./029.html" title="entry 29"><span class="thumb-empty">29</span></a></li>
-			<li><a href="./030.html" title="entry 30"><span class="thumb-empty">30</span></a></li>
-			<li><a href="./031.html" title="entry 31"><span class="thumb-empty">31</span></a></li>
+			{% for entry in site.entries %}{% assign n = entry.slug | plus: 0 %}
+			<li><a href="./{{ entry.slug }}.html" title="entry {{ n }}">{% if entry.image %}<img src="..{{ entry.image }}" alt="entry {{ n }}" />{% else %}<span class="thumb-empty">{{ n }}</span>{% endif %}</a></li>
+			{%- endfor %}
 		</ul>
 	</div>	
 

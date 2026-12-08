@@ -1,0 +1,25 @@
+# Jekyll settings. GitHub Pages builds the site with these on every push.
+title: Luke Bultman
+
+# Each file in _entries/ (001.md, 002.md, ...) becomes html/001.html, html/002.html, ...
+collections:
+  entries:
+    output: true
+    permalink: /html/:name.html
+
+defaults:
+  - scope:
+      path: ""
+      type: entries
+    values:
+      layout: entry
+
+# Keep straight quotes as typed instead of converting to curly quotes.
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
